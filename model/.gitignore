@@ -1,0 +1,20 @@
+# Dados brutos pesados (planilhas-fonte): manter fora de versionamento.
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+
+# Benchmark processado (regeneravel a partir de data/raw).
+data/processed/*
+!data/processed/.gitkeep
+
+# Saidas de simulacao
+out/
+*.gdx
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+*.egg-info/
