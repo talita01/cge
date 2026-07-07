@@ -1,0 +1,27 @@
+name: testes
+# Roda os testes de invariante do modelo a cada push/PR. Verde = as identidades
+# economicas seguem valendo e o ambiente instala do zero numa maquina limpa
+# (prova de reprodutibilidade DCAS).
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: model
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Instalar
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Rodar testes
+        run: pytest -q
